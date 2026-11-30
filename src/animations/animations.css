@@ -1,0 +1,177 @@
+/* Partículas douradas */
+
+.gold-particle {
+  position: absolute;
+  bottom: -10px;
+
+  border-radius: 50%;
+  background-color: #f9d99d;
+
+  box-shadow:
+    0 0 6px #c5a064,
+    0 0 12px #c5a06480;
+
+  opacity: 0;
+
+  animation: gold-particle-rise
+    var(--particle-duration)
+    linear infinite;
+
+  animation-delay: var(--particle-delay);
+}
+
+@keyframes gold-particle-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: var(--particle-opacity);
+  }
+
+  75% {
+    opacity: calc(var(--particle-opacity) * 0.6);
+  }
+
+  100% {
+    transform: translate3d(
+      var(--particle-drift),
+      -110vh,
+      0
+    );
+
+    opacity: 0;
+  }
+}
+
+/* Iluminação dinâmica */
+
+.golden-glow {
+  animation: golden-glow-pulse
+    6s ease-in-out infinite alternate;
+}
+
+@keyframes golden-glow-pulse {
+  from {
+    opacity: 0.1;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 0.35;
+    transform: scale(1.15);
+  }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-particle {
+    display: none;
+  }
+
+  .golden-glow {
+    animation: none;
+    opacity: 0.15;
+  }
+}
+
+/* Linha dourada da Hero */
+
+.hero-line-shine {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hero-line-shine.is-animated {
+  animation: hero-line-shine 1.4s ease-out forwards,
+             hero-line-glow 2.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes hero-line-shine {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-line-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 rgba(197, 160, 100, 0);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow:
+      0 0 10px rgba(197, 160, 100, 0.35),
+      0 0 18px rgba(197, 160, 100, 0.2);
+  }
+}
+
+/* Brilho dos botões */
+
+.button-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-22deg);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 65%
+  );
+  opacity: 0;
+}
+
+.hero-button:hover .button-shine {
+  animation: button-shine-pass 0.9s ease;
+}
+
+@keyframes button-shine-pass {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(160%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-shine.is-animated,
+  .hero-button:hover .button-shine {
+    animation: none;
+  }
+}
+
+/* Otimização das partículas no mobile */
+
+@media (max-width: 767px) {
+  .gold-particle:nth-child(n + 21) {
+    display: none;
+  }
+
+  .gold-particle {
+    box-shadow: 0 0 5px #c5a064;
+  }
+
+  .golden-glow {
+    filter: blur(60px);
+  }
+}

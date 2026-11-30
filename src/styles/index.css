@@ -1,0 +1,50 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme {
+  /* Cores principais */
+  --color-wine: #54202D;
+  --color-wine-dark: #2C101B;
+  --color-gold: #C5A064;
+  --color-cream: #E9DFCE;
+  --color-ivory: #FFFDF9;
+
+  /* Cores semânticas */
+  --color-background: #2C101B;
+  --color-foreground: #FFFDF9;
+  --color-primary: #C5A064;
+  --color-muted: #E9DFCE;
+
+  /* Tipografia */
+  --font-sans: "Inter Variable", sans-serif;
+  --font-serif: "Cormorant Garamond Variable", serif;
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background-color: #C5A064;
+  color: #2C101B;
+}
