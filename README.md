@@ -78,7 +78,7 @@ React e TypeScript estruturam a interface, Tailwind CSS cuida da estilização e
 ![Boas práticas](https://img.shields.io/badge/Boas_Práticas-100%2F100-0CCE6B?style=for-the-badge)
 ![SEO](https://img.shields.io/badge/SEO-100%2F100-0CCE6B?style=for-the-badge)
 
-![Mobile](https://img.shields.io/badge/Performance_Mobile-79%2F100-FFA400?style=flat-square)
+![Mobile](https://img.shields.io/badge/Performance_Mobile-86%2F100-FFA400?style=flat-square)
 ![Otimização](https://img.shields.io/badge/Redução_das_imagens-~95%25-0CCE6B?style=flat-square)
 
 </div>
