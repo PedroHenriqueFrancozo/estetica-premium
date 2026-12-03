@@ -16,6 +16,19 @@ Landing page de marca pessoal com identidade visual sofisticada, animações cin
 
 </div>
 
+<div align="center">
+  <a href="https://estetica-premium-jade.vercel.app/">
+    <img
+      src="./docs/project-preview.webp"
+      alt="Estética Premium - Desktop e Mobile"
+      width="100%"
+    />
+  </a>
+  <p>
+    <i>Design, movimento e sofisticação.</i>
+  </p>
+</div>
+
 ---
 
 ## Sobre o projeto
